@@ -1,36 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-    <title>Hello, World!</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <title>Loja de Informática</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 </head>
+<body>
+    <header>
+        <!-- Conteúdo do cabeçalho aqui -->
+    </header>
 
-<heder>
+    <main>
+        <section id="vitrine"></section>
+        <section id="carrinho"></section>
+        
+        <section id="finalCarrinho">
+            <p id="totalPago1">Total Pago: R$ 0.00</p>
+            <button id="botaoFinalizar" type="button">Finalizar Compra</button>
+        </section>
 
-</heder>
-<main>
-    <section id="vitrine"></section>
-    <section id="carrinho"></section>
-    <section id="finalCarrinho">
-        <p id="totalPago1"></p>
-        <button id="botaoFinalizar">Finalizar Compra</button>
-    </section>
-    <section id="checkout">
-        <p id="totalPago2">Total Pago: 0.0 R$</p>
-        <form>
-            <label>CEP</label>
-            <input id="input-cep" placeholder="Insira seu CEP"/>
-            <button id="button-cep"></button>
-            <p id="logradouro"></p>
-            <p id="bairro"></p>
-            <p id="cidade"></p>
-            <p id="numResidencia"></p>
-            <button id="button-Confirmar"></button>
-        </form>
-    </section>
-</main>
-<fotter>
+        <section id="checkout">
+            <p id="totalPago2">Total Pago: R$ 0.00</p>
+            <form>
+                <button id="button-Sair" type="button">X</button>
+                <label for="input-cep">CEP</label>
+                <input id="input-cep" type="text" placeholder="Insira seu CEP" maxlength="9">
+                <button id="button-cep" type="button">Buscar CEP</button>
+                
+                <p id="logradouro"></p>
+                <p id="bairro"></p>
+                <p id="cidade"></p>
+                
+                <button id="button-Confirmar" type="button">Confirmar Pedido</button>
+            </form>
+        </section>
+    </main>
 
-</fotter>
+    <footer>
+        <!-- Conteúdo do rodapé aqui -->
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
