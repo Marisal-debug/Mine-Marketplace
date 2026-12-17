@@ -1,10 +1,3 @@
-/*
-Pendentes(Ao redor da linha de refer�ncia)
-
-Linha: 135
-Linha: 149
-*/
-
 const vitrine = document.getElementById("vitrine");
 const itensCarrinho = document.getElementById("carrinho");
 const botaoFinalizar = document.getElementById("botaoFinalizar");
@@ -13,25 +6,29 @@ const chekout = document.getElementById("checkout");
 chekout.style.display = "none";
 
 const botaoChekout = document.getElementById("button-cep");
-
 const botaoConfirmar = document.getElementById("button-Confirmar");
-
 const botaoSair = document.getElementById("button-Sair");
+
+
 
 let dados;
 let temCEP = false;
 let valorTotal = 0;
+
 let produtos = [
-    {id: 1, nome: "Mouse", preco: 60.50, image: "./imagens/Produto1.jpeg" },
-    {id: 2, nome: "Monitor", preco: 60.50, image: "./imagens/Produto2.jpeg" },
-    {id: 3, nome: "Placa de video", preco: 60.50, image: "./imagens/Produto3.jpeg" },
-    {id: 4, nome: "Teclado", preco: 60.50, image: "./imagens/Produto4.jpeg" },
-    {id: 5, nome: "Headset", preco: 60.50, image: "./imagens/Produto5.png" },
-    {id: 6, nome: "Microfone", preco: 60.50, image: "./imagens/Produto6.jpg" }];
+    {id: 1, nome: "Mouse", preco: 20.50, image: "./imagens/Produto1.jpeg" },
+    {id: 2, nome: "Monitor", preco: 100.00, image: "./imagens/Produto2.jpeg" },
+    {id: 3, nome: "Placa de video", preco: 225.25, image: "./imagens/Produto3.jpeg" },
+    {id: 4, nome: "Teclado", preco: 75.50, image: "./imagens/Produto4.jpeg" },
+    {id: 5, nome: "Headset", preco: 90.50, image: "./imagens/Produto5.png" },
+    {id: 6, nome: "Microfone", preco: 15.10, image: "./imagens/Produto6.jpg" }];
+
 let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
 rederizarProdutos();
 renderizarCarrinho();
 
+//Produto
 function rederizarProdutos() {
     produtos.forEach(produto => {
         const div = document.createElement('div');
@@ -61,6 +58,7 @@ function rederizarProdutos() {
     });
 }
 
+//Carrinho
 
 function adicionarCarrinho(produto) {
     // Guarda o item encontrado em uma variável
@@ -69,14 +67,13 @@ function adicionarCarrinho(produto) {
     if (itemExistente) {
         itemExistente.quantidade += 1;
     } else {
-        carrinho.push({ id: "carrinho", produto: produto, quantidade: 1 });
+        carrinho.push({produto: produto, quantidade: 1 });
     }
 
     // Salva e renderiza nos dois casos (seja item novo ou repetido)
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
     renderizarCarrinho();
 }
-
 
 function removerCarrinho(itemEx) {
     carrinho.forEach(item => {
@@ -92,13 +89,14 @@ function removerCarrinho(itemEx) {
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
     renderizarCarrinho();
 }//N�o feita
+
 function renderizarCarrinho() {
     itensCarrinho.innerHTML = ''; // 1. Limpa o HTML antigo antes de redesenhar
     valorTotal = 0;
 
     carrinho.forEach(item => {
         const div = document.createElement('div');
-        div.className = 'cardCarrinho';
+        div.classList.add('cardCarrinho');
 
         const nome = document.createElement('p');
         // 2. Acessa item.produto.nome e mostra a quantidade
@@ -131,13 +129,40 @@ function renderizarCarrinho() {
     if (total2) total2.textContent = `Total Pago: R$ ${valorTotal}`;
 }
 
+// Alerta
+
+const section = document.getElementById("alarme");
+const para = document.getElementById("alarme-p");
+const botao = document.getElementById("alarme-botao");
+
+section.style.display = "none";
+para.style.display = "none";
+botao.style.display = "none";
+
+function alerta(p, classe){
+    section.style.display = "block";
+    section.classList.toggle(classe);
+
+    para.style.display = "block";
+    botao.classList.toggle(classe);
+    botao.style.display = "block";
+
+    para.textContent = p;
+    botao.addEventListener("click", () =>{
+        section.style.display = "none";
+        para.style.display = "none";
+        botao.style.display = "none";
+    });
+}
+
+//Eventos Botões
 
 botaoFinalizar.addEventListener("click", () => {
     if (carrinho.length > 0) {
         chekout.style.display = "block";
     }//Segue com a compra
     else {
-        alert("O carrinho está vazio. Adicione produtos antes de finalizar a compra.");
+        alerta("O carrinho está vazio. Adicione produtos antes de finalizar a compra.", "erro");
     }//Mensagem de erro
 });
 
@@ -159,10 +184,42 @@ botaoChekout.addEventListener("click", async () => {
 });
 
 
+botaoConfirmar.addEventListener("click", () => {
+    // Aqui você pode adicionar a lógica para finalizar a compra, como enviar os dados para um servidor ou exibir uma mensagem de sucesso.
+    if(carrinho.length === 0) {
+        alerta("O carrinho está vazio. Adicione produtos antes de finalizar a compra.", "info");
+        return;
+    }
+    else{
+        if (temCEP === true && document.getElementById("input-numero").value !== "") {
+            alerta(`Seu pedido no valor de R$: ${valorTotal} será enviado para a 
+            ${dados.logradouro}, ${document.getElementById("input-numero").value} • ${dados.localidade}/${dados.uf}`, "info");
+            carrinho = [];
+            localStorage.removeItem("carrinho");
+            renderizarCarrinho();
+            temCEP = false;
+            document.getElementById("input-cep").value = "";
+            document.getElementById("logradouro").textContent = "";
+            document.getElementById("bairro").textContent = "";
+            document.getElementById("cidade").textContent = "";
+            document.getElementById("input-numero").textContent = "";
+            chekout.style.display = "none";
+        }
+        else{
+            alerta("Por favor, insira um CEP válido e um número de residência antes de finalizar a compra.", "erro");
+        }
+    }
+});
+
+botaoSair.addEventListener("click", () => {
+        chekout.style.display = "none";
+    });
+
+//API
 async function buscarEndereco(cep) {
-    if (cep.length !== 8) {
+    if (cep.length < 8 && cep.length > 9) {
         //Adicionar aqui para exibir mensagem de erro
-        alert("CEP inválido. Certifique-se de que possui 8 dígitos.");
+        alerta("CEP inválido. Certifique-se de que possui 8 dígitos.", "erro");
         return null;
     }
     try {
@@ -176,7 +233,7 @@ async function buscarEndereco(cep) {
 
         if (dados.erro) {
 
-            alert("CEP inexistente.");
+            alerta("CEP inexistente.", "erro");
             //CEP n�o encontrado
             return null;
         }
@@ -185,37 +242,7 @@ async function buscarEndereco(cep) {
         return dados;
     }
     catch (erro) {
-        alert("Falha na busca do CEP:", erro.message);
+        alerta(`Falha na busca do CEP: ${erro.message}`, "erro");
         return null;
     }
 }
-
-botaoConfirmar.addEventListener("click", () => {
-    // Aqui você pode adicionar a lógica para finalizar a compra, como enviar os dados para um servidor ou exibir uma mensagem de sucesso.
-    if(carrinho.length === 0) {
-        alert("O carrinho está vazio. Adicione produtos antes de finalizar a compra.");
-        return;
-    }
-    else{
-        if (temCEP === true) {
-            alert(`Seu pedido no valor de R$: ${valorTotal} será enviado para a 
-            ${dados.logradouro}, ${dados.localidade}/${dados.uf}`);
-            carrinho = [];
-            localStorage.removeItem("carrinho");
-            renderizarCarrinho();
-            temCEP = false;
-            document.getElementById("input-cep").value = "";
-            document.getElementById("logradouro").textContent = "";
-            document.getElementById("bairro").textContent = "";
-            document.getElementById("cidade").textContent = "";
-            chekout.style.display = "none";
-        }
-        else{
-            alert("Por favor, insira um CEP válido antes de finalizar a compra.");
-        }
-    }
-});
-
-botaoSair.addEventListener("click", () => {
-        chekout.style.display = "none";
-    });

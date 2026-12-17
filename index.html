@@ -8,24 +8,27 @@
 </head>
 <body>
     <header>
-        <!-- Conteúdo do cabeçalho aqui -->
+        <h1>Titulo Site</h1>
+        <button>Catalogo</button>
+        <button>Carrinho</button>
     </header>
 
     <main>
         <section id="vitrine"></section>
         <section id="carrinho"></section>
-        
-        <section id="finalCarrinho">
-            <p id="totalPago1">Total Pago: R$ 0.00</p>
-            <button id="botaoFinalizar" type="button">Finalizar Compra</button>
-        </section>
+            <section id="finalCarrinho">
+                <p id="totalPago1">Total Pago: R$ 0.00</p>
+                <button id="botaoFinalizar" type="button">Finalizar Compra</button>
+            </section>
 
         <section id="checkout">
             <p id="totalPago2">Total Pago: R$ 0.00</p>
             <form>
                 <button id="button-Sair" type="button">X</button>
                 <label for="input-cep">CEP</label>
-                <input id="input-cep" type="text" placeholder="Insira seu CEP" maxlength="9">
+                <input id="input-cep" type="text" placeholder="00000-000" maxlength="9" required>
+                <label for="input-numero">Número</label>
+                <input id="input-numero" type="number" placeholder="Ex: 1234" required>
                 <button id="button-cep" type="button">Buscar CEP</button>
                 
                 <p id="logradouro"></p>
@@ -34,6 +37,11 @@
                 
                 <button id="button-Confirmar" type="button">Confirmar Pedido</button>
             </form>
+        </section>
+
+        <section id = "alarme">
+            <p id = "alarme-p">a</p>
+            <button id = "alarme-botao">Fechar</button>
         </section>
     </main>
 
