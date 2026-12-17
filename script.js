@@ -18,8 +18,8 @@ const botaoConfirmar = document.getElementById("button-Confirmar");
 
 const botaoSair = document.getElementById("button-Sair");
 
-
-let temCEP = true;
+let dados;
+let temCEP = false;
 let valorTotal = 0;
 let produtos = [
     {id: 1, nome: "Mouse", preco: 60.50, image: "./imagens/Produto1.jpeg" },
@@ -146,9 +146,9 @@ botaoChekout.addEventListener("click", async () => {
     const endereco = await buscarEndereco(input.value);
 
     if (endereco != null) {
-        document.getElementById("logradouro").textContent = JSON.parse(endereco.logradouro);
-        document.getElementById("bairro").textContent = JSON.parse(endereco.bairro);
-        document.getElementById("cidade").textContent = JSON.parse(endereco.localidade); // ViaCEP usa 'localidade'
+        document.getElementById("logradouro").textContent = `Rua: ${endereco.logradouro}`;
+        document.getElementById("bairro").textContent = `Bairro: ${endereco.bairro}`;
+        document.getElementById("cidade").textContent = `Cidade: ${endereco.localidade}`; // ViaCEP usa 'localidade'
         temCEP = true;
     }
     else{
@@ -172,10 +172,11 @@ async function buscarEndereco(cep) {
             throw new Error("Erro ao se comunicar com o servidor.");
         }
 
-        const dados = await resposta.json();
+        dados = await resposta.json();
 
         if (dados.erro) {
 
+            alert("CEP inexistente.");
             //CEP n�o encontrado
             return null;
         }
@@ -196,12 +197,18 @@ botaoConfirmar.addEventListener("click", () => {
         return;
     }
     else{
-        if(temCEP === true){
-            alert("Compra finalizada com sucesso!");
+        if (temCEP === true) {
+            alert(`Seu pedido no valor de R$: ${valorTotal} será enviado para a 
+            ${dados.logradouro}, ${dados.localidade}/${dados.uf}`);
             carrinho = [];
             localStorage.removeItem("carrinho");
             renderizarCarrinho();
             temCEP = false;
+            document.getElementById("input-cep").value = "";
+            document.getElementById("logradouro").textContent = "";
+            document.getElementById("bairro").textContent = "";
+            document.getElementById("cidade").textContent = "";
+            chekout.style.display = "none";
         }
         else{
             alert("Por favor, insira um CEP válido antes de finalizar a compra.");
