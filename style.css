@@ -1,31 +1,45 @@
-body {
-    background-color: rgb(40, 50, 80);
-    color: white;
-    text-align: center;
-}
-
-header {
-    gap: 24%;
-    padding: 5px;
-    border-bottom: 1px solid white;
-}
-
 * {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
 }
 
-/*Produto*/
+body {
+    background-color: rgb(40, 50, 80);
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid white;
+}
+
+h2 {
+    margin-top: 25px;
+}
+
+/*Produto*/
 #vitrine {
-    margin-top: 10%;
-    margin-bottom: 10%;
+    margin: 25px 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    padding: 20px;
+    gap: 15px;
+    padding: 20px 10px;
     border-bottom: 1px solid white;
     border-top: 1px solid white;
 }
@@ -34,52 +48,54 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     border: 1px solid #ccc;
-    padding: 10px;
-    width: 150px;
-    height: 250px;
+    padding: 12px;
+    width: 165px;
+    min-height: 250px;
     background-color: rgb(30, 25, 100);
+    border-radius: 8px;
 }
 
     .cardProduto img {
         width: 90px;
-        height: auto;
+        height: 90px;
+        object-fit: contain;
     }
 
 /*Carrinho*/
-
-#finalCarrinho {
-    text-align: right;
-    border-top: 1px solid white;
-    padding: 10px;
+#carrinho {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 10px;
 }
-
-    #finalCarrinho p {
-        text-align: left;
-    }
 
 .cardCarrinho {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     border: 1px solid #ccc;
-    padding: 10px;
-    width: 125px;
-    height: 125px;
+    padding: 12px;
+    width: 150px;
+    min-height: 140px;
     background-color: rgb(30, 25, 100);
+    border-radius: 8px;
 }
 
-#carrinho {
+#finalCarrinho {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px;
+    gap: 10px;
+    border-top: 1px solid white;
+    padding: 15px 20px;
 }
 
-/*Chekout*/
+/*Checkout*/
 #checkout {
     position: fixed;
     top: 50%;
@@ -88,61 +104,121 @@ header {
     z-index: 1000;
     background-color: rgb(30, 25, 100);
     text-align: left;
-    padding: 10px;
+    padding: 20px;
     border: 2px solid white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    /*Organiza o topo (total + botão X) lado a lado*/
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    gap: 12px;
 }
 
+    /*Faz o valor total aparecer na esquerda e o X na direita*/
+    #checkout #totalPago2 {
+        order: 1;
+        font-weight: bold;
+    }
 
+    #checkout #button-Sair {
+        order: 2;
+        min-width: 32px;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-/*alarm*/
+    /*Faz o formulário ocupar 100% da largura logo abaixo do topo*/
+    #checkout form {
+        order: 3;
+        flex: 1 1 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
 
+        #checkout form br,
+        #alarme br {
+            display: none;
+        }
+
+    #checkout input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+/*Alarme*/
 #alarme {
     color: white;
-    padding-left: 15px;
-    padding-bottom: 5px;
+    padding: 15px 20px;
     text-align: center;
     position: fixed;
     top: 15%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 1000;
+    z-index: 1100;
+    width: 90%;
+    max-width: 380px;
+    border-radius: 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: 25px;
+    gap: 12px;
 }
-
 
 .erro {
     border: 1px solid white;
-    background-color: rgb(200, 0,0);
+    background-color: rgb(200, 0, 0);
     color: white;
-    padding: 5px;
 }
 
 .info {
     border: 2px solid white;
     background-color: rgb(0, 50, 150);
     color: white;
-    padding: 5px;
 }
 
-/*Button*/
-
+/*Botões*/
 button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     border-radius: 20px;
-    width: 85px;
-    height: auto;
-    background-color: rgb(0, 0, 0, 0);
+    padding: 8px 14px;
+    min-width: 85px;
+    background-color: rgba(0, 0, 0, 0);
     color: white;
+    border: 1px solid white;
+    cursor: pointer;
 }
 
-#checkout #button-Sair {
-    width: 25px;
+/*Ajustes específicos para telas de celular*/
+@media (max-width: 480px) {
+    .cardProduto,
+    .cardCarrinho {
+        width: calc(50% - 10px);
+    }
+
+    #finalCarrinho {
+        flex-direction: column;
+        text-align: center;
+    }
+
+        #finalCarrinho button,
+        #checkout form button {
+            width: 100%;
+            padding: 12px;
+        }
 }
