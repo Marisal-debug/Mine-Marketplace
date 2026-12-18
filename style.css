@@ -97,9 +97,7 @@ header {
     gap: 5px;
 }
 
-    #checkout #button-Sair {
-        wie
-    }
+
 
 /*alarm*/
 
@@ -122,18 +120,29 @@ header {
 
 
 .erro {
-    border: 5px solid rgb(194, 0, 0);
-    background-color: rgb(245, 0, 0);
+    border: 1px solid white;
+    background-color: rgb(200, 0,0);
     color: white;
+    padding: 5px;
 }
 
 .info {
-    border: 5px solid rgb(0, 0, 194);
-    background-color: rgb(0, 0, 245);
+    border: 2px solid white;
+    background-color: rgb(0, 50, 150);
     color: white;
+    padding: 5px;
 }
 
 /*Button*/
 
 button {
+    border-radius: 20px;
+    width: 85px;
+    height: auto;
+    background-color: rgb(0, 0, 0, 0);
+    color: white;
+}
+
+#checkout #button-Sair {
+    width: 25px;
 }

@@ -9,8 +9,6 @@ const botaoChekout = document.getElementById("button-cep");
 const botaoConfirmar = document.getElementById("button-Confirmar");
 const botaoSair = document.getElementById("button-Sair");
 
-
-
 let dados;
 let temCEP = false;
 let valorTotal = 0;
