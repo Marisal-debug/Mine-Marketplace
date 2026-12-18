@@ -141,10 +141,8 @@ botao.style.display = "none";
 
 function alerta(p, classe){
     section.style.display = "block";
-    section.classList.toggle(classe);
 
     para.style.display = "block";
-    botao.classList.toggle(classe);
     botao.style.display = "block";
 
     para.textContent = p;
@@ -153,6 +151,18 @@ function alerta(p, classe){
         para.style.display = "none";
         botao.style.display = "none";
     });
+
+    
+        section.classList.add(classe);
+        botao.classList.add(classe);
+    if(classe === "erro"){
+        section.classList.remove("info");
+        botao.classList.remove("info");
+    }
+    else if(classe === "info"){
+        section.classList.remove("erro");
+        botao.classList.remove("erro");
+    }
 }
 
 //Eventos Botões
